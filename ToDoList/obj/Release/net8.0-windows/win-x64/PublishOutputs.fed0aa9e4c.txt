@@ -1,0 +1,5 @@
+D:\github\ToDoList\publish\ToDoList.exe
+D:\github\ToDoList\publish\ToDoList.dll
+D:\github\ToDoList\publish\ToDoList.deps.json
+D:\github\ToDoList\publish\ToDoList.runtimeconfig.json
+D:\github\ToDoList\publish\ToDoList.pdb
