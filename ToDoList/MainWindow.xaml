@@ -254,6 +254,8 @@
                                      BorderBrush="#FF5C5C6A"
                                      BorderThickness="1"
                                      VerticalContentAlignment="Center"
+                                     GotKeyboardFocus="InputTextBox_GotKeyboardFocus"
+                                     LostKeyboardFocus="InputTextBox_LostKeyboardFocus"
                                      KeyDown="InputTextBox_KeyDown">
                                 <TextBox.Resources>
                                     <Style TargetType="Border">

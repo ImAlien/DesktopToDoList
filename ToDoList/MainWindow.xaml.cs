@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private bool _isExpanded = false;
     private bool _isAnimating = false;
     private bool _isDragging = false;
+    private bool _isEditing = false;
     private readonly DispatcherTimer _collapseTimer;
     private readonly DispatcherTimer _expandTimer;
 
@@ -165,6 +166,11 @@ public partial class MainWindow : Window
     {
         _collapseTimer.Stop();
 
+        if (ShouldKeepExpandedForInteraction())
+        {
+            return;
+        }
+
         var mousePos = Mouse.GetPosition(MainGrid);
         var gridWidth = MainGrid.ActualWidth;
         var gridHeight = MainGrid.ActualHeight;
@@ -174,6 +180,22 @@ public partial class MainWindow : Window
         {
             Collapse();
         }
+    }
+
+    private bool ShouldKeepExpandedForInteraction()
+    {
+        return _isEditing || TodoPanel.IsKeyboardFocusWithin || DatePickerPopup.IsOpen;
+    }
+
+    private void InputTextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        _isEditing = true;
+        _collapseTimer.Stop();
+    }
+
+    private void InputTextBox_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        _isEditing = false;
     }
 
     private void Expand()

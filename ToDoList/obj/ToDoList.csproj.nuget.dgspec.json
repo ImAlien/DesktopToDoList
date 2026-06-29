@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\github\\ToDoList\\ToDoList\\ToDoList.csproj": {}
+    "E:\\gitlab\\DesktopToDoList\\ToDoList\\ToDoList.csproj": {}
   },
   "projects": {
-    "D:\\github\\ToDoList\\ToDoList\\ToDoList.csproj": {
+    "E:\\gitlab\\DesktopToDoList\\ToDoList\\ToDoList.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\github\\ToDoList\\ToDoList\\ToDoList.csproj",
+        "projectUniqueName": "E:\\gitlab\\DesktopToDoList\\ToDoList\\ToDoList.csproj",
         "projectName": "ToDoList",
-        "projectPath": "D:\\github\\ToDoList\\ToDoList\\ToDoList.csproj",
-        "packagesPath": "C:\\Users\\alien\\.nuget\\packages\\",
-        "outputPath": "D:\\github\\ToDoList\\ToDoList\\obj\\",
+        "projectPath": "E:\\gitlab\\DesktopToDoList\\ToDoList\\ToDoList.csproj",
+        "packagesPath": "C:\\Users\\Alien\\.nuget\\packages\\",
+        "outputPath": "E:\\gitlab\\DesktopToDoList\\ToDoList\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\alien\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Alien\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Users\\alien": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -69,7 +68,12 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
         }
       }
     }
