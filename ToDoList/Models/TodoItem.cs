@@ -6,6 +6,10 @@ public class TodoItem : INotifyPropertyChanged
 {
     private string _title = string.Empty;
     private bool _isCompleted;
+    private DateTime? _plannedDate;
+    private DateTime? _completedDate;
+
+    public Guid Id { get; set; } = Guid.NewGuid();
 
     public string Title
     {
@@ -32,6 +36,34 @@ public class TodoItem : INotifyPropertyChanged
             }
         }
     }
+
+    public DateTime? PlannedDate
+    {
+        get => _plannedDate;
+        set
+        {
+            if (_plannedDate != value)
+            {
+                _plannedDate = value;
+                OnPropertyChanged(nameof(PlannedDate));
+            }
+        }
+    }
+
+    public DateTime? CompletedDate
+    {
+        get => _completedDate;
+        set
+        {
+            if (_completedDate != value)
+            {
+                _completedDate = value;
+                OnPropertyChanged(nameof(CompletedDate));
+            }
+        }
+    }
+
+    public DateTime CreatedDate { get; set; } = DateTime.Now;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
