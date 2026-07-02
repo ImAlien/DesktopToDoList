@@ -62,9 +62,9 @@ public class MainViewModel : INotifyPropertyChanged
             {
                 _selectedDate = value;
                 OnPropertyChanged(nameof(SelectedDate));
-                if (CurrentViewMode == ViewMode.Calendar)
-                    UpdateFilter();
             }
+            if (CurrentViewMode == ViewMode.Calendar)
+                UpdateFilter();
         }
     }
 
@@ -165,6 +165,8 @@ public class MainViewModel : INotifyPropertyChanged
     {
         if (Enum.TryParse<ViewMode>(mode, out var viewMode))
         {
+            if (viewMode == ViewMode.Calendar && !SelectedDate.HasValue)
+                SelectedDate = DateTime.Today;
             CurrentViewMode = viewMode;
         }
     }
@@ -209,7 +211,8 @@ public class MainViewModel : INotifyPropertyChanged
                 if (SelectedDate.HasValue)
                 {
                     var date = SelectedDate.Value.Date;
-                    foreach (var item in TodoItems.Where(t => t.PlannedDate?.Date == date))
+                    // Match by planned date; fall back to creation date when not planned
+                    foreach (var item in TodoItems.Where(t => (t.PlannedDate?.Date ?? t.CreatedDate.Date) == date))
                         FilteredTodoItems.Add(item);
                 }
                 break;

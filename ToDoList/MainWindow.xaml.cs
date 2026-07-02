@@ -290,6 +290,14 @@ public partial class MainWindow : Window
         DatePickerToggle.IsChecked = false;
     }
 
+    private void CalendarView_SelectedDatesChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Calendar calendar && DataContext is MainViewModel vm)
+        {
+            vm.SelectedDate = calendar.SelectedDate;
+        }
+    }
+
     private void ClearDate_Click(object sender, RoutedEventArgs e)
     {
         // Close popup after clearing date

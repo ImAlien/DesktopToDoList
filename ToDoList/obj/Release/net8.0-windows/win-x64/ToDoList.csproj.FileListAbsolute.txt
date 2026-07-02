@@ -41,3 +41,4 @@ E:\gitlab\DesktopToDoList\ToDoList\obj\Release\net8.0-windows\win-x64\refint\ToD
 E:\gitlab\DesktopToDoList\ToDoList\obj\Release\net8.0-windows\win-x64\ToDoList.pdb
 E:\gitlab\DesktopToDoList\ToDoList\obj\Release\net8.0-windows\win-x64\ToDoList.genruntimeconfig.cache
 E:\gitlab\DesktopToDoList\ToDoList\obj\Release\net8.0-windows\win-x64\ref\ToDoList.dll
+D:\github\ToDoList\ToDoList\obj\Release\net8.0-windows\win-x64\ToDoList.sourcelink.json
