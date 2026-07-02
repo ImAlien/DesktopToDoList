@@ -107,9 +107,9 @@
 
         <!-- Dark Calendar Style -->
         <Style x:Key="DarkCalendarStyle" TargetType="Calendar">
-            <Setter Property="Background" Value="#FF3D3D4A"/>
+            <Setter Property="Background" Value="#FF1E1E2A"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderBrush" Value="#FF5C5C6A"/>
+            <Setter Property="BorderBrush" Value="#FF6C63FF"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
 
@@ -117,18 +117,29 @@
         <Style TargetType="CalendarDayButton">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Style.Triggers>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#FF6C63FF"/>
+                <!-- Days from other months / disabled -->
+                <Trigger Property="IsInactive" Value="True">
+                    <Setter Property="Foreground" Value="#66FFFFFF"/>
                 </Trigger>
                 <Trigger Property="IsToday" Value="True">
-                    <Setter Property="Background" Value="#44FFFFFF"/>
+                    <Setter Property="Background" Value="#33FFFFFF"/>
+                    <Setter Property="Foreground" Value="#FFB0A8FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FF6C63FF"/>
+                    <Setter Property="Foreground" Value="White"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
+        <!-- Month / Year header buttons -->
         <Style TargetType="CalendarButton">
             <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
     </Window.Resources>
 
@@ -419,8 +430,12 @@
                                   SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
                                   Style="{StaticResource DarkCalendarStyle}"
                                   HorizontalAlignment="Center"
-                                  Margin="0,0,0,8"
-                                  SelectedDatesChanged="CalendarView_SelectedDatesChanged"/>
+                                  Margin="0,0,0,10"
+                                  SelectedDatesChanged="CalendarView_SelectedDatesChanged">
+                            <Calendar.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </Calendar.LayoutTransform>
+                        </Calendar>
 
                         <ScrollViewer Grid.Row="1"
                                       VerticalScrollBarVisibility="Auto"
