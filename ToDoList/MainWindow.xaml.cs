@@ -58,6 +58,7 @@ public partial class MainWindow : Window
             vm.PropertyChanged += ViewModel_PropertyChanged;
             vm.FilteredTodoItems.CollectionChanged += (s, e) => UpdateEmptyStates();
             vm.CompletedGroups.CollectionChanged += (s, e) => UpdateEmptyStates();
+            vm.PomodoroCompleted += OnPomodoroCompleted;
             UpdateTabHighlight(vm.CurrentViewMode);
         }
 
@@ -96,6 +97,8 @@ public partial class MainWindow : Window
         TabCalendar.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
         TabCompleted.Background = new SolidColorBrush(Colors.Transparent);
         TabCompleted.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
+        TabPomodoro.Background = new SolidColorBrush(Colors.Transparent);
+        TabPomodoro.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
 
         // Highlight active
         var accentBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF6C63FF"));
@@ -115,7 +118,17 @@ public partial class MainWindow : Window
                 TabCompleted.Background = accentBrush;
                 TabCompleted.Foreground = whiteBrush;
                 break;
+            case ViewMode.Pomodoro:
+                TabPomodoro.Background = accentBrush;
+                TabPomodoro.Foreground = whiteBrush;
+                break;
         }
+    }
+
+    private void OnPomodoroCompleted()
+    {
+        MessageBox.Show("🍅 番茄钟完成！休息一下吧。", "ToDoList",
+            MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void UpdateEmptyStates()

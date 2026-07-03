@@ -2,12 +2,13 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Windows.Input;
+using System.Windows.Threading;
 using ToDoList.Models;
 using ToDoList.Services;
 
 namespace ToDoList.ViewModels;
 
-public enum ViewMode { All, Calendar, CompletedHistory }
+public enum ViewMode { All, Calendar, CompletedHistory, Pomodoro }
 
 public class CompletedGroup
 {
@@ -21,6 +22,13 @@ public class MainViewModel : INotifyPropertyChanged
     private ViewMode _currentViewMode = ViewMode.All;
     private DateTime? _selectedDate;
     private DateTime? _newTodoPlannedDate;
+
+    // Pomodoro state
+    private readonly DispatcherTimer _pomodoroTimer;
+    private int _pomodoroTotalSeconds = 25 * 60;
+    private int _pomodoroRemainingSeconds = 25 * 60;
+    private bool _isPomodoroRunning;
+    private bool _isPomodoroActive;
 
     public ObservableCollection<TodoItem> TodoItems { get; } = new();
     public ObservableCollection<TodoItem> FilteredTodoItems { get; } = new();
@@ -81,11 +89,51 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>Countdown display, e.g. "25:00".</summary>
+    public string PomodoroDisplay => TimeSpan.FromSeconds(_pomodoroRemainingSeconds).ToString(@"mm\:ss");
+
+    /// <summary>Text shown on the floating ball: countdown when active, otherwise "T".</summary>
+    public string FloatingBallText => _isPomodoroActive ? PomodoroDisplay : "T";
+
+    public bool IsPomodoroRunning
+    {
+        get => _isPomodoroRunning;
+        private set
+        {
+            if (_isPomodoroRunning != value)
+            {
+                _isPomodoroRunning = value;
+                OnPropertyChanged(nameof(IsPomodoroRunning));
+            }
+        }
+    }
+
+    public bool IsPomodoroActive
+    {
+        get => _isPomodoroActive;
+        private set
+        {
+            if (_isPomodoroActive != value)
+            {
+                _isPomodoroActive = value;
+                OnPropertyChanged(nameof(IsPomodoroActive));
+                OnPropertyChanged(nameof(FloatingBallText));
+            }
+        }
+    }
+
+    /// <summary>Raised when a pomodoro reaches zero.</summary>
+    public event Action? PomodoroCompleted;
+
     public ICommand AddTodoCommand { get; }
     public ICommand DeleteTodoCommand { get; }
     public ICommand SwitchViewCommand { get; }
     public ICommand SetPlannedDateCommand { get; }
     public ICommand ClearPlannedDateCommand { get; }
+    public ICommand SetPomodoroDurationCommand { get; }
+    public ICommand StartPomodoroCommand { get; }
+    public ICommand PausePomodoroCommand { get; }
+    public ICommand ResetPomodoroCommand { get; }
 
     public MainViewModel()
     {
@@ -94,6 +142,13 @@ public class MainViewModel : INotifyPropertyChanged
         SwitchViewCommand = new RelayCommand<string>(SwitchView);
         SetPlannedDateCommand = new RelayCommand<DateTime?>(date => NewTodoPlannedDate = date);
         ClearPlannedDateCommand = new RelayCommand(() => NewTodoPlannedDate = null);
+        SetPomodoroDurationCommand = new RelayCommand<string>(SetPomodoroDuration);
+        StartPomodoroCommand = new RelayCommand(StartPomodoro);
+        PausePomodoroCommand = new RelayCommand(PausePomodoro);
+        ResetPomodoroCommand = new RelayCommand(ResetPomodoro);
+
+        _pomodoroTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _pomodoroTimer.Tick += PomodoroTimer_Tick;
 
         // Load persisted data
         var loaded = DataService.LoadTodos();
@@ -169,6 +224,72 @@ public class MainViewModel : INotifyPropertyChanged
                 SelectedDate = DateTime.Today;
             CurrentViewMode = viewMode;
         }
+    }
+
+    private void PomodoroTimer_Tick(object? sender, EventArgs e)
+    {
+        if (_pomodoroRemainingSeconds > 0)
+        {
+            _pomodoroRemainingSeconds--;
+            OnPropertyChanged(nameof(PomodoroDisplay));
+            OnPropertyChanged(nameof(FloatingBallText));
+
+            if (_pomodoroRemainingSeconds == 0)
+                CompletePomodoro();
+        }
+    }
+
+    private void SetPomodoroDuration(string? minutes)
+    {
+        if (int.TryParse(minutes, out var m) && m > 0)
+        {
+            _pomodoroTimer.Stop();
+            _pomodoroTotalSeconds = m * 60;
+            _pomodoroRemainingSeconds = _pomodoroTotalSeconds;
+            IsPomodoroRunning = false;
+            IsPomodoroActive = false;
+            OnPropertyChanged(nameof(PomodoroDisplay));
+            OnPropertyChanged(nameof(FloatingBallText));
+        }
+    }
+
+    private void StartPomodoro()
+    {
+        if (_pomodoroRemainingSeconds <= 0)
+            _pomodoroRemainingSeconds = _pomodoroTotalSeconds;
+
+        IsPomodoroActive = true;
+        IsPomodoroRunning = true;
+        _pomodoroTimer.Start();
+        OnPropertyChanged(nameof(PomodoroDisplay));
+        OnPropertyChanged(nameof(FloatingBallText));
+    }
+
+    private void PausePomodoro()
+    {
+        _pomodoroTimer.Stop();
+        IsPomodoroRunning = false;
+    }
+
+    private void ResetPomodoro()
+    {
+        _pomodoroTimer.Stop();
+        IsPomodoroRunning = false;
+        IsPomodoroActive = false;
+        _pomodoroRemainingSeconds = _pomodoroTotalSeconds;
+        OnPropertyChanged(nameof(PomodoroDisplay));
+        OnPropertyChanged(nameof(FloatingBallText));
+    }
+
+    private void CompletePomodoro()
+    {
+        _pomodoroTimer.Stop();
+        IsPomodoroRunning = false;
+        IsPomodoroActive = false;
+        _pomodoroRemainingSeconds = _pomodoroTotalSeconds;
+        OnPropertyChanged(nameof(PomodoroDisplay));
+        OnPropertyChanged(nameof(FloatingBallText));
+        PomodoroCompleted?.Invoke();
     }
 
     private void AddTodo()

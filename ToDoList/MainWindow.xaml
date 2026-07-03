@@ -167,11 +167,22 @@
                     </LinearGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
-            <TextBlock Text="T" 
-                       FontSize="24" FontWeight="Bold"
+            <TextBlock Text="{Binding FloatingBallText}"
+                       FontWeight="Bold"
                        Foreground="White"
                        HorizontalAlignment="Center"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="24"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPomodoroActive}" Value="True">
+                                <Setter Property="FontSize" Value="14"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </Grid>
 
         <!-- Todo Panel Content (visible when expanded) -->
@@ -218,6 +229,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <Button Grid.Column="0" Content="全部"
@@ -235,6 +247,11 @@
                                 Command="{Binding SwitchViewCommand}"
                                 CommandParameter="CompletedHistory"
                                 x:Name="TabCompleted"/>
+                        <Button Grid.Column="3" Content="🍅"
+                                Style="{StaticResource TabButtonStyle}"
+                                Command="{Binding SwitchViewCommand}"
+                                CommandParameter="Pomodoro"
+                                x:Name="TabPomodoro"/>
                     </Grid>
                 </Border>
 
@@ -551,6 +568,84 @@
                                            Margin="0,40,0,0"/>
                             </Grid>
                         </ScrollViewer>
+                    </Grid>
+
+                    <!-- POMODORO View -->
+                    <Grid Visibility="{Binding CurrentViewMode, Converter={StaticResource ViewModeToVisibility}, ConverterParameter=Pomodoro}">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <!-- Countdown display -->
+                            <TextBlock Text="{Binding PomodoroDisplay}"
+                                       FontSize="60" FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"/>
+
+                            <!-- Duration presets -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,16,0,0">
+                                <Button Content="25 分钟"
+                                        Command="{Binding SetPomodoroDurationCommand}"
+                                        CommandParameter="25"
+                                        Style="{StaticResource TabButtonStyle}"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        Margin="4,0"/>
+                                <Button Content="15 分钟"
+                                        Command="{Binding SetPomodoroDurationCommand}"
+                                        CommandParameter="15"
+                                        Style="{StaticResource TabButtonStyle}"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        Margin="4,0"/>
+                                <Button Content="5 分钟"
+                                        Command="{Binding SetPomodoroDurationCommand}"
+                                        CommandParameter="5"
+                                        Style="{StaticResource TabButtonStyle}"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        Margin="4,0"/>
+                            </StackPanel>
+
+                            <!-- Controls -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,20,0,0">
+                                <Button Content="开始"
+                                        Command="{Binding StartPomodoroCommand}"
+                                        Width="70" Height="34"
+                                        Margin="4,0"
+                                        FontSize="14" FontWeight="Bold"
+                                        Background="#FF6C63FF" Foreground="White"
+                                        BorderThickness="0" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="8"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                                <Button Content="暂停"
+                                        Command="{Binding PausePomodoroCommand}"
+                                        Width="70" Height="34"
+                                        Margin="4,0"
+                                        FontSize="14"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        BorderThickness="0" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="8"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                                <Button Content="重置"
+                                        Command="{Binding ResetPomodoroCommand}"
+                                        Width="70" Height="34"
+                                        Margin="4,0"
+                                        FontSize="14"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        BorderThickness="0" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="8"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
                     </Grid>
                 </Grid>
 

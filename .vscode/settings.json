@@ -1,15 +1,15 @@
 {
     "workbench.colorCustomizations": {
-        "activityBar.background": "#594905",
-        "titleBar.activeBackground": "#7D6607",
-        "titleBar.activeForeground": "#FEFBEC",
-        "titleBar.inactiveBackground": "#594905",
-        "titleBar.inactiveForeground": "#FEFBEC",
-        "statusBar.background": "#594905",
-        "statusBar.foreground": "#FEFBEC",
-        "statusBar.debuggingBackground": "#594905",
-        "statusBar.debuggingForeground": "#FEFBEC",
-        "statusBar.noFolderBackground": "#594905",
-        "statusBar.noFolderForeground": "#FEFBEC"
+        "activityBar.background": "#0E4C7A",
+        "titleBar.activeBackground": "#1477C7",
+        "titleBar.activeForeground": "#ECF6FE",
+        "titleBar.inactiveBackground": "#0E4C7A",
+        "titleBar.inactiveForeground": "#ECF6FE",
+        "statusBar.background": "#0E4C7A",
+        "statusBar.foreground": "#ECF6FE",
+        "statusBar.debuggingBackground": "#0E4C7A",
+        "statusBar.debuggingForeground": "#ECF6FE",
+        "statusBar.noFolderBackground": "#0E4C7A",
+        "statusBar.noFolderForeground": "#ECF6FE"
     }
 }
