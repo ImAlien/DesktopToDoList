@@ -347,7 +347,7 @@ public class MainViewModel : INotifyPropertyChanged
                 {
                     var date = SelectedDate.Value.Date;
                     // Match by planned date; fall back to creation date when not planned
-                    foreach (var item in TodoItems.Where(t => !t.IsAbandoned && (t.PlannedDate?.Date ?? t.CreatedDate.Date) == date))
+                    foreach (var item in TodoItems.Where(t => (t.PlannedDate?.Date ?? t.CreatedDate.Date) == date))
                         FilteredTodoItems.Add(item);
                 }
                 break;

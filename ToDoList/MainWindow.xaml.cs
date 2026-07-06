@@ -308,6 +308,14 @@ public partial class MainWindow : Window
         }
     }
 
+    private void CustomMinutes_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && DataContext is MainViewModel vm)
+        {
+            vm.SetPomodoroDurationCommand.Execute(CustomMinutesBox.Text);
+        }
+    }
+
     private void NewTodoCalendar_SelectedDatesChanged(object? sender, SelectionChangedEventArgs e)
     {
         // Close popup after date selection

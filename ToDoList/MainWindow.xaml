@@ -490,19 +490,52 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                         <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
 
                                                     <CheckBox Grid.Column="0"
                                                               IsChecked="{Binding IsCompleted}"
                                                               VerticalAlignment="Center"
-                                                              Margin="0,0,8,0"/>
+                                                              Margin="0,0,8,0">
+                                                        <CheckBox.Style>
+                                                            <Style TargetType="CheckBox">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsAbandoned}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </CheckBox.Style>
+                                                    </CheckBox>
                                                     <TextBlock Grid.Column="1"
                                                                Text="{Binding Title}"
                                                                Foreground="White"
                                                                FontSize="13"
                                                                VerticalAlignment="Center"
-                                                               TextWrapping="Wrap"/>
-                                                    <Button Grid.Column="2"
+                                                               TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                                        <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                                        <Setter Property="Foreground" Value="#888"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsAbandoned}" Value="True">
+                                                                        <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                                        <Setter Property="Foreground" Value="#888"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="已放弃"
+                                                               Foreground="#C0705A"
+                                                               FontSize="10"
+                                                               VerticalAlignment="Center"
+                                                               Margin="4,0"
+                                                               Visibility="{Binding IsAbandoned, Converter={StaticResource BoolToVisibility}}"/>
+                                                    <Button Grid.Column="3"
                                                             Content="🗑"
                                                             Command="{Binding DataContext.DeleteTodoCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                             CommandParameter="{Binding}"
@@ -666,24 +699,63 @@
                             <!-- Duration presets -->
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                                         Margin="0,16,0,0">
-                                <Button Content="25 分钟"
-                                        Command="{Binding SetPomodoroDurationCommand}"
-                                        CommandParameter="25"
-                                        Style="{StaticResource TabButtonStyle}"
-                                        Background="#FF3D3D4A" Foreground="White"
-                                        Margin="4,0"/>
                                 <Button Content="15 分钟"
                                         Command="{Binding SetPomodoroDurationCommand}"
                                         CommandParameter="15"
                                         Style="{StaticResource TabButtonStyle}"
                                         Background="#FF3D3D4A" Foreground="White"
                                         Margin="4,0"/>
-                                <Button Content="5 分钟"
+                                <Button Content="30 分钟"
                                         Command="{Binding SetPomodoroDurationCommand}"
-                                        CommandParameter="5"
+                                        CommandParameter="30"
                                         Style="{StaticResource TabButtonStyle}"
                                         Background="#FF3D3D4A" Foreground="White"
                                         Margin="4,0"/>
+                                <Button Content="45 分钟"
+                                        Command="{Binding SetPomodoroDurationCommand}"
+                                        CommandParameter="45"
+                                        Style="{StaticResource TabButtonStyle}"
+                                        Background="#FF3D3D4A" Foreground="White"
+                                        Margin="4,0"/>
+                            </StackPanel>
+
+                            <!-- Custom duration input -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,10,0,0">
+                                <TextBox x:Name="CustomMinutesBox"
+                                         Width="70" Height="30"
+                                         FontSize="13"
+                                         Background="#FF3D3D4A"
+                                         Foreground="White"
+                                         BorderBrush="#FF5C5C6A"
+                                         BorderThickness="1"
+                                         VerticalContentAlignment="Center"
+                                         HorizontalContentAlignment="Center"
+                                         KeyDown="CustomMinutes_KeyDown">
+                                    <TextBox.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="6"/>
+                                        </Style>
+                                    </TextBox.Resources>
+                                </TextBox>
+                                <TextBlock Text="分钟"
+                                           Foreground="#AAA"
+                                           FontSize="12"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0,6,0"/>
+                                <Button Content="设置"
+                                        Command="{Binding SetPomodoroDurationCommand}"
+                                        CommandParameter="{Binding Text, ElementName=CustomMinutesBox}"
+                                        Width="56" Height="30"
+                                        FontSize="13"
+                                        Background="#FF6C63FF" Foreground="White"
+                                        BorderThickness="0" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="6"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
                             </StackPanel>
 
                             <!-- Controls -->
