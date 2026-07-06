@@ -6,8 +6,10 @@ public class TodoItem : INotifyPropertyChanged
 {
     private string _title = string.Empty;
     private bool _isCompleted;
+    private bool _isAbandoned;
     private DateTime? _plannedDate;
     private DateTime? _completedDate;
+    private DateTime? _abandonedDate;
 
     public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -59,6 +61,32 @@ public class TodoItem : INotifyPropertyChanged
             {
                 _completedDate = value;
                 OnPropertyChanged(nameof(CompletedDate));
+            }
+        }
+    }
+
+    public bool IsAbandoned
+    {
+        get => _isAbandoned;
+        set
+        {
+            if (_isAbandoned != value)
+            {
+                _isAbandoned = value;
+                OnPropertyChanged(nameof(IsAbandoned));
+            }
+        }
+    }
+
+    public DateTime? AbandonedDate
+    {
+        get => _abandonedDate;
+        set
+        {
+            if (_abandonedDate != value)
+            {
+                _abandonedDate = value;
+                OnPropertyChanged(nameof(AbandonedDate));
             }
         }
     }

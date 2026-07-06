@@ -58,6 +58,7 @@ public partial class MainWindow : Window
             vm.PropertyChanged += ViewModel_PropertyChanged;
             vm.FilteredTodoItems.CollectionChanged += (s, e) => UpdateEmptyStates();
             vm.CompletedGroups.CollectionChanged += (s, e) => UpdateEmptyStates();
+            vm.AbandonedItems.CollectionChanged += (s, e) => UpdateEmptyStates();
             vm.PomodoroCompleted += OnPomodoroCompleted;
             UpdateTabHighlight(vm.CurrentViewMode);
         }
@@ -97,6 +98,8 @@ public partial class MainWindow : Window
         TabCalendar.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
         TabCompleted.Background = new SolidColorBrush(Colors.Transparent);
         TabCompleted.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
+        TabAbandoned.Background = new SolidColorBrush(Colors.Transparent);
+        TabAbandoned.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
         TabPomodoro.Background = new SolidColorBrush(Colors.Transparent);
         TabPomodoro.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#AAA"));
 
@@ -117,6 +120,10 @@ public partial class MainWindow : Window
             case ViewMode.CompletedHistory:
                 TabCompleted.Background = accentBrush;
                 TabCompleted.Foreground = whiteBrush;
+                break;
+            case ViewMode.Abandoned:
+                TabAbandoned.Background = accentBrush;
+                TabAbandoned.Foreground = whiteBrush;
                 break;
             case ViewMode.Pomodoro:
                 TabPomodoro.Background = accentBrush;
@@ -140,6 +147,10 @@ public partial class MainWindow : Window
                 : Visibility.Collapsed;
 
             EmptyCompletedText.Visibility = (vm.CurrentViewMode == ViewMode.CompletedHistory && vm.CompletedGroups.Count == 0)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            EmptyAbandonedText.Visibility = (vm.CurrentViewMode == ViewMode.Abandoned && vm.AbandonedItems.Count == 0)
                 ? Visibility.Visible
                 : Visibility.Collapsed;
         }

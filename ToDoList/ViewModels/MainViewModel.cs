@@ -8,7 +8,7 @@ using ToDoList.Services;
 
 namespace ToDoList.ViewModels;
 
-public enum ViewMode { All, Calendar, CompletedHistory, Pomodoro }
+public enum ViewMode { All, Calendar, CompletedHistory, Abandoned, Pomodoro }
 
 public class CompletedGroup
 {
@@ -33,6 +33,7 @@ public class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<TodoItem> TodoItems { get; } = new();
     public ObservableCollection<TodoItem> FilteredTodoItems { get; } = new();
     public ObservableCollection<CompletedGroup> CompletedGroups { get; } = new();
+    public ObservableCollection<TodoItem> AbandonedItems { get; } = new();
 
     public string NewTodoText
     {
@@ -127,6 +128,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     public ICommand AddTodoCommand { get; }
     public ICommand DeleteTodoCommand { get; }
+    public ICommand AbandonTodoCommand { get; }
     public ICommand SwitchViewCommand { get; }
     public ICommand SetPlannedDateCommand { get; }
     public ICommand ClearPlannedDateCommand { get; }
@@ -139,6 +141,7 @@ public class MainViewModel : INotifyPropertyChanged
     {
         AddTodoCommand = new RelayCommand(AddTodo, () => !string.IsNullOrWhiteSpace(NewTodoText));
         DeleteTodoCommand = new RelayCommand<TodoItem>(DeleteTodo);
+        AbandonTodoCommand = new RelayCommand<TodoItem>(AbandonTodo);
         SwitchViewCommand = new RelayCommand<string>(SwitchView);
         SetPlannedDateCommand = new RelayCommand<DateTime?>(date => NewTodoPlannedDate = date);
         ClearPlannedDateCommand = new RelayCommand(() => NewTodoPlannedDate = null);
@@ -214,6 +217,17 @@ public class MainViewModel : INotifyPropertyChanged
 
         DataService.ScheduleSaveTodos(TodoItems);
         UpdateFilter();
+    }
+
+    private void AbandonTodo(TodoItem? item)
+    {
+        if (item != null && !item.IsAbandoned)
+        {
+            item.IsAbandoned = true;
+            item.AbandonedDate = DateTime.Now;
+            DataService.ScheduleSaveTodos(TodoItems);
+            UpdateFilter();
+        }
     }
 
     private void SwitchView(string? mode)
@@ -323,7 +337,7 @@ public class MainViewModel : INotifyPropertyChanged
         {
             case ViewMode.All:
                 FilteredTodoItems.Clear();
-                foreach (var item in TodoItems.Where(t => !t.IsCompleted))
+                foreach (var item in TodoItems.Where(t => !t.IsCompleted && !t.IsAbandoned))
                     FilteredTodoItems.Add(item);
                 break;
 
@@ -333,13 +347,21 @@ public class MainViewModel : INotifyPropertyChanged
                 {
                     var date = SelectedDate.Value.Date;
                     // Match by planned date; fall back to creation date when not planned
-                    foreach (var item in TodoItems.Where(t => (t.PlannedDate?.Date ?? t.CreatedDate.Date) == date))
+                    foreach (var item in TodoItems.Where(t => !t.IsAbandoned && (t.PlannedDate?.Date ?? t.CreatedDate.Date) == date))
                         FilteredTodoItems.Add(item);
                 }
                 break;
 
             case ViewMode.CompletedHistory:
                 UpdateCompletedGroups();
+                break;
+
+            case ViewMode.Abandoned:
+                AbandonedItems.Clear();
+                foreach (var item in TodoItems
+                             .Where(t => t.IsAbandoned)
+                             .OrderByDescending(t => t.AbandonedDate))
+                    AbandonedItems.Add(item);
                 break;
         }
     }

@@ -90,8 +90,8 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#AAA"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="10,4"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="4,4"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -230,6 +230,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <Button Grid.Column="0" Content="全部"
@@ -247,7 +248,12 @@
                                 Command="{Binding SwitchViewCommand}"
                                 CommandParameter="CompletedHistory"
                                 x:Name="TabCompleted"/>
-                        <Button Grid.Column="3" Content="🍅"
+                        <Button Grid.Column="3" Content="已放弃"
+                                Style="{StaticResource TabButtonStyle}"
+                                Command="{Binding SwitchViewCommand}"
+                                CommandParameter="Abandoned"
+                                x:Name="TabAbandoned"/>
+                        <Button Grid.Column="4" Content="🍅"
                                 Style="{StaticResource TabButtonStyle}"
                                 Command="{Binding SwitchViewCommand}"
                                 CommandParameter="Pomodoro"
@@ -384,6 +390,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
                                                 </Grid.ColumnDefinitions>
 
                                                 <CheckBox Grid.Row="0" Grid.Column="0"
@@ -410,7 +417,21 @@
                                                 </TextBlock>
 
                                                 <Button Grid.Row="0" Grid.Column="2"
+                                                        Content="⊘"
+                                                        ToolTip="放弃"
+                                                        Command="{Binding DataContext.AbandonTodoCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Background="Transparent"
+                                                        Foreground="#AAA"
+                                                        BorderThickness="0"
+                                                        FontSize="14"
+                                                        VerticalAlignment="Center"
+                                                        Cursor="Hand"
+                                                        Padding="4,2"/>
+
+                                                <Button Grid.Row="0" Grid.Column="3"
                                                         Content="🗑"
+                                                        ToolTip="删除"
                                                         Command="{Binding DataContext.DeleteTodoCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                         CommandParameter="{Binding}"
                                                         Background="Transparent"
@@ -561,6 +582,69 @@
                                 <!-- Empty state -->
                                 <TextBlock x:Name="EmptyCompletedText"
                                            Text="暂无完成记录"
+                                           Foreground="#666"
+                                           FontSize="12"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,40,0,0"/>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- ABANDONED View -->
+                    <Grid Visibility="{Binding CurrentViewMode, Converter={StaticResource ViewModeToVisibility}, ConverterParameter=Abandoned}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <Grid>
+                                <ItemsControl ItemsSource="{Binding AbandonedItems}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,2" Padding="8,6" CornerRadius="6"
+                                                    Background="#FF3D3D4A">
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Row="0" Grid.Column="0"
+                                                               Text="{Binding Title}"
+                                                               Foreground="#888"
+                                                               FontSize="13"
+                                                               TextDecorations="Strikethrough"
+                                                               TextWrapping="Wrap"/>
+
+                                                    <Button Grid.Row="0" Grid.Column="1"
+                                                            Content="🗑"
+                                                            ToolTip="删除"
+                                                            Command="{Binding DataContext.DeleteTodoCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}"
+                                                            Background="Transparent"
+                                                            Foreground="#AAA"
+                                                            BorderThickness="0"
+                                                            FontSize="12"
+                                                            VerticalAlignment="Center"
+                                                            Cursor="Hand"
+                                                            Padding="4,2"/>
+
+                                                    <TextBlock Grid.Row="1" Grid.Column="0"
+                                                               Text="{Binding AbandonedDate, StringFormat=放弃于 {0:M/d HH:mm}}"
+                                                               Foreground="#666"
+                                                               FontSize="10"
+                                                               Margin="0,2,0,0"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Empty state -->
+                                <TextBlock x:Name="EmptyAbandonedText"
+                                           Text="暂无放弃记录"
                                            Foreground="#666"
                                            FontSize="12"
                                            HorizontalAlignment="Center"
